@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Subdomain & SSL</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.25rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .secure { background: #064e3b; color: #34d399; border: 1px solid #059669; }
+    .insecure { background: #7f1d1d; color: #fca5a5; border: 1px solid #dc2626; }
+    .meta {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      background: #0f172a;
+      padding: 0.75rem;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="status-badge" class="badge">Mengecek koneksi...</div>
+    <h1 id="host-title">Subdomain Test</h1>
+    <p>Halaman pengujian DNS, GitHub Pages, dan sertifikat SSL.</p>
+    <div class="meta" id="detail-info"></div>
+  </div>
+
+  <script>
+    const isHttps = window.location.protocol === 'https:';
+    const badge = document.getElementById('status-badge');
+    const title = document.getElementById('host-title');
+    const info = document.getElementById('detail-info');
+
+    title.textContent = window.location.hostname || 'localhost';
+    badge.textContent = isHttps ? 'HTTPS Aktif (Aman)' : 'HTTP Biasa (Belum HTTPS)';
+    badge.className = 'badge ' + (isHttps ? 'secure' : 'insecure');
+    info.textContent = `URL: ${window.location.href}\nWaktu: ${new Date().toLocaleString('id-ID')}`;
+  </script>
+</body>
+</html>
